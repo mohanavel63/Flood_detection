@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tamil Nadu Flood Dashboard</title>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🌊 Tamil Nadu Flood Prediction Dashboard</h1>
+    </div>
+
+    <div class="form-section">
+        <form method="POST">
+            <input type="text" name="district" placeholder="Enter District" required>
+            <input type="text" name="area" placeholder="Enter Area" required>
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+\n+    {% if error %}
+    <div class="error-alert" role="alert">
+        <strong>Unable to predict flood risk</strong>
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
+    {% if result %}
+
+    <div class="alert-box
+{% if result.flood == 'High' %}high
+{% elif result.flood == 'Medium' %}medium
+{% else %}low{% endif %}">
+        🚨 Flood Risk: {{ result.flood }}
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card temp">
+            <h3>🌡 Temperature</h3>
+            <p>{{ result.temp }} °C</p>
+        </div>
+
+        <div class="card humidity">
+            <h3>💧 Humidity</h3>
+            <p>{{ result.humidity }} %</p>
+        </div>
+
+        <div class="card rain">
+            <h3>🌧 Rainfall</h3>
+            <p>{{ result.rainfall }} mm</p>
+        </div>
+
+        <div class="card flood">
+            <h3>🚨 Flood Level</h3>
+            <p>{{ result.flood }}</p>
+        </div>
+
+    </div>
+
+    <div class="image-section">
+        {% if result.flood == "High" %}
+        <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5" class="flood-img">
+        {% elif result.flood == "Medium" %}
+        <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231" class="flood-img">
+        {% else %}
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" class="flood-img">
+        {% endif %}
+    </div>
+
+    <br>
+
+    <canvas id="rainChart"></canvas>
+
+    <script>
+var ctx = document.getElementById('rainChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Rainfall (mm)'],
+        datasets: [{
+            label: 'Rainfall',
+            data: [{{ result.rainfall }}],
+            backgroundColor: '#0077ff'
+        }]
+    }
+});
+    </script>
+
+    {% endif %}
+
+    {% if map_data %}
+    <div id="map"></div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    var map = L.map('map').setView(
+        [{{ map_data.lat }}, {{ map_data.lon }}],
+        13
+    );
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    L.marker([{{ map_data.lat }}, {{ map_data.lon }}])
+        .addTo(map)
+        .bindPopup("<b>{{ map_data.area }}</b><br>{{ map_data.district }}")
+        .openPopup();
+
+});
+    </script>
+    {% endif %}
+
+</body>
+</html>
+

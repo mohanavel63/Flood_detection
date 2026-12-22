@@ -1,0 +1,169 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #003366, #0077b6);
+    color: white;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+}
+
+/* FORM */
+.form-section {
+    text-align: center;
+    margin: 20px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background: #ffcc00;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    button:hover {
+        background: #ffaa00;
+    }
+
+/* DASHBOARD */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    margin: 20px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Card Colors */
+.temp {
+    background: #ff6b6b;
+}
+
+.humidity {
+    background: #4ecdc4;
+}
+
+.rain {
+    background: #1a535c;
+}
+
+.flood {
+    background: #ff9f1c;
+}
+
+/* ALERT */
+.alert-box {
+    text-align: center;
+    font-size: 22px;
+    padding: 15px;
+    margin: 20px;
+    border-radius: 8px;
+    animation: blink 1s infinite;
+}
+
+.high {
+    background: red;
+}
+
+.medium {
+    background: orange;
+}
+
+.low {
+    background: green;
+    animation: none;
+}
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* IMAGE */
+.image-section {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.flood-img {
+    width: 70%;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* MAP */
+#map {
+    height: 400px;
+    width: 90%;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* LOGIN PAGE */
+.login-body {
+    background-image: url('https://images.unsplash.com/photo-1509395176047-4a66953fd231');
+    background-size: cover;
+    background-position: center;
+}
+
+.overlay {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.6);
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+    color: black;
+}
+
+.error {
+    color: red;
+}
+\n+.error-alert {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 14px 18px;
+    border: 2px solid #ffd6d6;
+    border-radius: 8px;
+    background: #fff5f5;
+    color: #8b0000;
+    text-align: center;
+}
+\n+.error-alert p {
+    margin: 6px 0 0;
+    color: #8b0000;
+}

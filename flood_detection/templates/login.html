@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Flood Prediction Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+
+    <div class="overlay">
+        <form method="POST" class="login-box">
+            <h2>🌊 Flood Risk Dashboard</h2>
+
+            <input name="username" placeholder="Username" required>
+            <input name="password" type="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+        </form>
+    </div>
+
+</body>
+</html>
+
